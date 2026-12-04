@@ -18,8 +18,9 @@ export const restaurant = {
   phoneHref: 'tel:+18139823922',
   email: 'zaddysintampa@gmail.com',
   website: 'https://zaddysintampa.com',
-  // Canonical address of this site (search engines, sitemap, links in messages).
-  siteUrl: 'https://zaddys.seamlessly.us',
+  // Public site address (canonical links, sitemap). Message links use the
+  // SITE_URL env var, which stays on zaddys.seamlessly.us during SMS review.
+  siteUrl: 'https://zaddysintampa.com',
   social: {
     instagram: 'https://www.instagram.com/zaddysintampa',
     facebook: 'https://www.facebook.com/zaddysintampa',

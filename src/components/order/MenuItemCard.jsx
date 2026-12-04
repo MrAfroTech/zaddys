@@ -1,17 +1,13 @@
-import Placeholder from '../Placeholder';
 import { formatCents } from '../../lib/money';
 
 export default function MenuItemCard({ item, onAdd, quantityInCart = 0, orderingOpen = true, compact = false }) {
   const canAdd = orderingOpen && item.isAvailable;
   return (
     <li className={`order-item${compact ? ' order-item-compact' : ''}${item.isAvailable ? '' : ' is-unavailable'}`}>
-      {!compact && (
+      {/* Items without a photo show as a plain text card (no empty photo box). */}
+      {!compact && item.imageUrl && (
         <div className="order-item-media">
-          {item.imageUrl ? (
-            <img src={item.imageUrl} alt={item.imageAlt || item.name} loading="lazy" />
-          ) : (
-            <Placeholder label={`${item.name} photo`} className="order-item-placeholder" />
-          )}
+          <img src={item.imageUrl} alt={item.imageAlt || item.name} loading="lazy" />
         </div>
       )}
       <div className="order-item-body">
